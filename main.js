@@ -270,7 +270,7 @@ function pickPlaylist(body, sourceId) {
         title: truncate(title, 128),
         currentEpisode: order,
         videoUrl: "guipian-play://" + url,
-        pageUrl: url,
+        playPage: url,
         referer: siteBaseUrl + "/",
       });
     }
@@ -403,7 +403,7 @@ module.exports = {
     if (!numericId(sourceId) || !task.chapter.id.startsWith(chapterPrefix)) {
       throw new Error("鬼片网播放分集信息无效，请刷新详情");
     }
-    const pageUrl = task.chapter.id.slice(chapterPrefix.length) || task.chapter.pageUrl || "";
+    const pageUrl = task.chapter.id.slice(chapterPrefix.length) || task.chapter.playPage || "";
     if (playUrl(pageUrl) === "") {
       throw new Error("鬼片网播放页地址无效");
     }
